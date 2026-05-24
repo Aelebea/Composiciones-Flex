@@ -1,0 +1,184 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background-color: white;
+}
+
+p {
+  margin: 20px 0 8px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* ================================
+   COLORES — uno por número
+   ================================ */
+.c1 {
+  background-color: #2ecc71;
+} /* verde */
+.c2 {
+  background-color: #3498db;
+} /* azul */
+.c3 {
+  background-color: #9b59b6;
+} /* morado */
+.c4 {
+  background-color: #2c3e50;
+} /* gris oscuro */
+.c5 {
+  background-color: #f1c40f;
+} /* amarillo */
+.c6 {
+  background-color: #e67e22;
+} /* naranja */
+.c7 {
+  background-color: #e74c3c;
+} /* rojo */
+.c8 {
+  background-color: #bdc3c7;
+} /* gris claro */
+.c9 {
+  background-color: #1abc9c;
+} /* verde agua */
+.c10 {
+  background-color: #16a085;
+} /* verde oscuro */
+
+/* ================================
+   ITEM BASE — común a todos
+   ================================ */
+.item {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================================
+   COMPOSICIÓN 1
+   flex en fila, alineados arriba
+   izquierda, cada div es una barra
+   vertical estrecha
+   ================================ */
+.comp1 {
+  display: flex;
+  flex-direction: row; /* en fila */
+  justify-content: flex-start; /* pegados a la izquierda */
+  align-items: flex-start; /* pegados arriba */
+  height: 400px;
+  border: 3px solid red;
+}
+
+/* cada item es una barra vertical */
+.comp1 .item {
+  width: 40px; /* ancho fijo estrecho */
+  height: 100%; /* ocupa toda la altura */
+  align-items: flex-start; /* número arriba */
+  padding-top: 5px;
+  font-size: 0.9rem;
+}
+
+/* ================================
+   COMPOSICIÓN 2
+   cuadrícula de 3 columnas
+   con flex-wrap
+   ================================ */
+.comp2 {
+  display: flex;
+  flex-wrap: wrap; /* saltan de línea */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* cada item ocupa exactamente 1/3 del ancho */
+.comp2 .item {
+  width: calc(100% / 3); /* 33.33% */
+  height: 60px;
+  font-size: 1.5rem;
+}
+
+/* el 10 ocupa 1/3 pero centrado */
+.comp2 .centrado {
+  margin-left: calc(100% / 3); /* empuja 1/3 desde la izquierda */
+}
+
+/* ================================
+   COMPOSICIÓN 3
+   contenedor con position relative
+   cada item tiene position absolute
+   ================================ */
+.comp3 {
+  position: relative; /* necesario para que los hijos
+                                 se posicionen dentro */
+  height: 500px;
+  border: 3px solid #f1c40f;
+  border-radius: 8px;
+}
+
+/* todos los items de comp3 tienen
+   posición libre */
+.comp3 .item {
+  position: absolute;
+  width: 60px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+/* posición de cada número */
+.p1 {
+  top: 0;
+  left: 0;
+}
+.p2 {
+  top: 0;
+  left: 65px;
+  width: 60px;
+  height: 500px;
+} /* columna alta */
+.p3 {
+  top: 0;
+  left: 130px;
+}
+.p4 {
+  top: 0;
+  left: 195px;
+}
+.p5 {
+  top: 0;
+  left: 255px;
+}
+/* el 6 no aparece en la fila de arriba */
+.p6 {
+  top: 180px;
+  left: 310px;
+  width: 80px;
+  height: 50px;
+} /* flotando */
+.p7 {
+  top: 0;
+  left: 380px;
+}
+.p8 {
+  top: 0;
+  left: 445px;
+}
+/* el 9 no aparece en la fila de arriba */
+.p9 {
+  bottom: 30px;
+  right: 80px;
+  width: 60px;
+  height: 40px;
+} /* abajo derecha */
+.p10 {
+  top: 0;
+  right: 0;
+}
